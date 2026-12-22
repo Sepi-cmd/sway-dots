@@ -1,74 +1,141 @@
-UNMAINTAINED 
-.zip file because im too lazy to do something with git
+# Sway Dots
 
-// base sway took from mohammad https://github.com/MubinMuhammad/MinimalSwayFX
+My personal SwayFX desktop setup: a minimal, keyboard-driven Wayland configuration with a Waybar status bar, Wofi launcher, and a bundled `.oh-my-zsh` installation.
 
-// took waybar from there https://github.com/Pipshag/dotfiles_nord
+> **Note:** These dotfiles are maintained for my own machine (`/home/sepi`). Some paths are hardcoded — adjust them to match your username and hardware before using. Use at your own risk.
 
-// this repo is just for me
+## Contents
 
-this has wofi, oh-my-zsh,sway and waybar configs
+```
+dots/
+├── sway/
+│   ├── config                 # Main Sway/SwayFX config (theme, bindings, inputs)
+│   ├── config.d/
+│   │   ├── autostart_applications
+│   │   ├── application_defaults
+│   │   ├── input
+│   │   ├── output
+│   │   ├── default
+│   │   └── theme
+│   ├── keyboard.conf
+│   ├── scripts/screenshot.sh
+│   └── wall.png
+├── waybar/
+│   ├── config                 # Bar layout and modules
+│   ├── style.css / st.css     # Bar themes
+│   └── custom_modules/
+│       ├── cpugovernor.sh
+│       └── custom-gpu.sh
+├── wofi/
+│   ├── config
+│   ├── style.css
+│   └── conf1 / sst.css
+└── .oh-my-zsh/                # Bundled Oh My Zsh
+```
 
-// i dont claim any of those configs as my own bcs i may stole it from somewhere and forget
- make sure you have autism before using this
+## Features
 
-bindings:
+- **SwayFX** with blur, shadows, rounded corners, and 2px gaps
+- **Waybar** with workspaces, clock, CPU, temperature, audio, Bluetooth, network, tray, idle inhibitor, media, and language indicator
+- **Wofi** application launcher
+- Keybindings based on `$mod = Mod4` (Super/Windows key), with Vim-style `h/j/k/l` navigation
+- Multi-layout keyboard support (`us,ru,ua`, toggle with `Alt+Shift`)
+- Screenshot script (`grim` + `wl-copy`)
+- Autostart entries for `mako`, `swayidle`, `nm-applet`, `autotiling`, `cliphist`, `waypaper`, and more
 
-bindsym $mod+Return exec $term
-bindsym $mod+d exec wofi
-bindsym $mod+q kill
-bindsym $mod+Shift+c reload
-bindsym $mod+Shift+e exec $HOME/.config/sway/exit_sway.sh
-bindsym $mod+$left focus left
-bindsym $mod+$down focus down
-bindsym $mod+$up focus up
-bindsym $mod+$right focus right
-bindsym $mod+Left focus left
-bindsym $mod+Down focus down
-bindsym $mod+Print exec /home/sepi/.config/sway/scripts/screenshot.sh
-bindsym $mod+Up focus up
-bindsym $mod+Right focus right
-bindsym $mod+Shift+$left move left
-bindsym $mod+Shift+$down move down
-bindsym $mod+Shift+$up move up
-bindsym $mod+Shift+$right move right
-bindsym $mod+Shift+Left move left
-bindsym $mod+Shift+Down move down
-bindsym $mod+Shift+Up move up
-bindsym $mod+Shift+Right move right
-bindsym $mod+1 workspace number 1
-bindsym $mod+2 workspace number 2
-bindsym $mod+3 workspace number 3
-bindsym $mod+4 workspace number 4
-bindsym $mod+5 workspace number 5
-bindsym $mod+6 workspace number 6
-bindsym $mod+7 workspace number 7
-bindsym $mod+8 workspace number 8
-bindsym $mod+9 workspace number 9
-bindsym $mod+0 workspace number 10
-bindsym $mod+Shift+1 move container to workspace number 1
-bindsym $mod+Shift+2 move container to workspace number 2
-bindsym $mod+Shift+3 move container to workspace number 3
-bindsym $mod+Shift+4 move container to workspace number 4
-bindsym $mod+Shift+5 move container to workspace number 5
-bindsym $mod+Shift+6 move container to workspace number 6
-bindsym $mod+Shift+7 move container to workspace number 7
-bindsym $mod+Shift+8 move container to workspace number 8
-bindsym $mod+Shift+9 move container to workspace number 9
-bindsym $mod+Shift+0 move container to workspace number 10
-bindsym $mod+Shift+v floating toggle
-bindsym Print exec grim ~/Pictures/screenshot-$(date +'%Y-%m-%d_%H-%M-%S').png
-bindsym $mod+b splith
-bindsym $mod+Shift+Z swaymsg reload
-bindsym $mod+v splitv
-bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
-bindsym $mod+e layout toggle split
-bindsym $mod+f fullscreen
-bindsym $mod+space focus mode_toggle
-bindsym $mod+a focus parent
-bindsym $mod+r mode "resize"
+## Requirements
 
+**Core:** `sway` / `swayfx`, `waybar`, `wofi`, `kitty`, `swaybg`, `grim`, `wl-clipboard`, `zsh`, `git`, `curl`
 
-p.s
-those dotfiles are only for me, i dont claim any of those files as my own
+**Autostart / extras (optional, remove from `sway/config.d/autostart_applications` if unused):**
+`polkit-gnome`, `swayidle`, `gtklock`, `mako`, `foot`, `autotiling`, `cliphist`, `nm-applet`, `firewall-applet`, `eos-welcome`, `nwg-drawer`, `waypaper`
+
+**Waybar custom modules:** `bc`, `glxinfo` (mesa-utils), `htop`
+
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone git@github.com:Sepi-cmd/sway-dots.git
+   cd sway-dots
+   ```
+
+2. Back up any existing configs, then copy the dotfiles into place:
+
+   ```bash
+   cp -r dots/sway    ~/.config/sway
+   cp -r dots/waybar  ~/.config/waybar
+   cp -r dots/wofi    ~/.config/wofi
+   cp -r dots/.oh-my-zsh ~/.oh-my-zsh
+   ```
+
+3. Make scripts executable:
+
+   ```bash
+   chmod +x ~/.config/sway/scripts/*.sh ~/.config/waybar/custom_modules/*.sh
+   ```
+
+4. Update the hardcoded paths to match your system:
+   - `~/.config/sway/config` — wallpaper path, monitor name/resolution (`eDP-1`), and display layout
+   - `~/.config/waybar/custom_modules/custom-gpu.sh` — GPU sysfs paths
+
+5. Log in to Sway (from a TTY run `sway`, or select it in your display manager).
+
+## Keybindings
+
+`$mod` is the Super/Windows key.
+
+### Applications & Session
+
+| Binding | Action |
+| --- | --- |
+| `$mod + Return` | Open terminal (`kitty`) |
+| `$mod + d` | Open launcher (`wofi`) |
+| `$mod + q` | Close focused window |
+| `$mod + Shift + c` | Reload Sway config |
+| `$mod + Shift + Z` | Reload Sway (`swaymsg reload`) |
+| `$mod + Shift + e` | Exit Sway (`exit_sway.sh`) |
+| `Print` | Screenshot to `~/Pictures` |
+| `$mod + Print` | Screenshot via `screenshot.sh` |
+
+### Focus & Movement
+
+| Binding | Action |
+| --- | --- |
+| `$mod + h/j/k/l` or arrows | Focus left/down/up/right |
+| `$mod + Shift + h/j/k/l` or arrows | Move window left/down/up/right |
+| `$mod + Shift + v` | Toggle floating |
+| `$mod + space` | Toggle focus between tiling/floating |
+| `$mod + a` | Focus parent container |
+| `$mod + r` | Enter resize mode (`h/j/k/l`, `Esc`/`Return` to exit) |
+
+### Workspaces
+
+| Binding | Action |
+| --- | --- |
+| `$mod + 1…0` | Switch to workspace 1–10 |
+| `$mod + Shift + 1…0` | Move window to workspace 1–10 |
+
+### Layout
+
+| Binding | Action |
+| --- | --- |
+| `$mod + b` | Split horizontally |
+| `$mod + v` | Split vertically |
+| `$mod + s` | Stacking layout |
+| `$mod + w` | Tabbed layout |
+| `$mod + e` | Toggle split layout |
+| `$mod + f` | Fullscreen |
+
+## Credits
+
+This setup is pieced together from various sources; I don't claim ownership of all of it:
+
+- Base Sway config — [MubinMuhammad/MinimalSwayFX](https://github.com/MubinMuhammad/MinimalSwayFX)
+- Waybar config — [Pipshag/dotfiles_nord](https://github.com/Pipshag/dotfiles_nord)
+- [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh)
+
+## License
+
+No license is specified. Individual components retain their original licenses (e.g. Oh My Zsh under MIT).
