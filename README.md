@@ -138,4 +138,4 @@ This setup is pieced together from various sources; I don't claim ownership of a
 
 ## License
 
-No license is specified. Individual components retain their original licenses (e.g. Oh My Zsh under MIT).
+Released under the [Unlicense](UNLICENSE) — public domain. Individual components retain their original licenses (e.g. Oh My Zsh under MIT).
