@@ -132,7 +132,7 @@ dots/
 
 This setup is pieced together from various sources; I don't claim ownership of all of it:
 
-- Base Sway config — [MubinMuhammad/MinimalSwayFX](https://github.com/MubinMuhammad/MinimalSwayFX)
+- Base Sway config — [MubinMuhammad/MinimalSwayFX](https://github.com/MubinMuhammad/MinimalSwayFX) (it's dead lol) 
 - Waybar config — [Pipshag/dotfiles_nord](https://github.com/Pipshag/dotfiles_nord)
 - [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh)
 
